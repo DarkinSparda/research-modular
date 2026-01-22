@@ -1,6 +1,6 @@
 from ninja.errors import HttpError
 from django.db.models import Max
-from .models import Board, BoardMember, List, ActivityLog
+from .models import Board, BoardMember, List
 from .schemas import BoardIn, ListIn
 from .permissions import check_board_member, check_board_admin, check_board_owner
 from apps.users.models import User
@@ -185,20 +185,3 @@ class ListService:
         check_board_member(user, lst.board_id)
 
         lst.delete()
-
-
-class ActivityService:
-    @staticmethod
-    def log_task_activity(board_id: int, user, action: str, task_id=None, details=None) -> ActivityLog:
-        return ActivityLog.objects.create(
-            board_id=board_id,
-            user=user,
-            action=action,
-            task_id=task_id,
-            details=details
-        )
-
-    @staticmethod
-    def get_recent_activity(board_id: int, user, limit: int = 50) -> list:
-        check_board_member(user, board_id)
-        return ActivityLog.objects.filter(board_id=board_id).select_related('user')[:limit]

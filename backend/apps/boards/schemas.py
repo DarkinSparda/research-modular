@@ -68,17 +68,3 @@ class BoardDetailOut(Schema):
     owner: OwnerOut
     members: ListType[MemberOut]
     lists: ListType[ListWithTasksOut]
-
-
-class ActivityUserOut(Schema):
-    id: int
-    name: str
-
-
-class ActivityLogOut(Schema):
-    id: int
-    action: str
-    task_id: Optional[int] = None
-    details: Optional[str] = None
-    created_at: datetime
-    user: ActivityUserOut

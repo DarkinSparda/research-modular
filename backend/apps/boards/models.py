@@ -39,19 +39,3 @@ class List(models.Model):
 
     def __str__(self):
         return self.title
-
-
-class ActivityLog(models.Model):
-    board = models.ForeignKey(Board, on_delete=models.CASCADE, related_name='activity_logs')
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='activity_logs')
-    action = models.CharField(max_length=50)
-    task_id = models.IntegerField(null=True, blank=True)
-    details = models.TextField(null=True, blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        db_table = 'activity_logs'
-        ordering = ['-created_at']
-
-    def __str__(self):
-        return f"{self.action} by {self.user_id}"

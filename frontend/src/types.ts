@@ -51,17 +51,3 @@ export interface BoardDetail {
   members: Member[];
   lists: List[];
 }
-
-export type ActivityAction = 'task_created' | 'task_updated' | 'task_deleted' | 'task_moved';
-
-export interface ActivityLog {
-  id: number;
-  action: ActivityAction;
-  task_id: number | null;
-  details: string | null;
-  created_at: string;
-  user: {
-    id: number;
-    name: string;
-  };
-}

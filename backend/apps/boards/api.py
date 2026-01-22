@@ -3,10 +3,9 @@ from typing import List as ListType
 from .schemas import (
     BoardIn, BoardOut, BoardDetailOut,
     AddMemberIn, MemberOut,
-    ListIn, ListOut,
-    ActivityLogOut
+    ListIn, ListOut
 )
-from .services import BoardService, ListService, ActivityService
+from .services import BoardService, ListService
 from core.auth import AuthBearer
 
 router = Router(tags=['Boards'])
@@ -107,20 +106,3 @@ def delete_list(request, list_id: int):
     """Delete list and all its tasks"""
     ListService.delete_list(list_id, request.auth)
     return {"success": True}
-
-
-@router.get("/{board_id}/activity", response=ListType[ActivityLogOut], auth=auth)
-def get_activity(request, board_id: int):
-    """Get recent activity for a board"""
-    logs = ActivityService.get_recent_activity(board_id, request.auth, limit=50)
-    return [
-        {
-            "id": log.id,
-            "action": log.action,
-            "task_id": log.task_id,
-            "details": log.details,
-            "created_at": log.created_at,
-            "user": {"id": log.user.id, "name": log.user.name}
-        }
-        for log in logs
-    ]

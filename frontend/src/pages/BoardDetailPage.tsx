@@ -2,10 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState, setCurrentBoard, logout } from '../store';
-import { getBoard, addMember, removeMember, updateBoard, getBoardActivity } from '../api';
+import { getBoard, addMember, removeMember, updateBoard } from '../api';
 import KanbanBoard from '../components/KanbanBoard';
-import ActivityPanel from '../components/ActivityPanel';
-import { ActivityLog } from '../types';
 
 const BoardDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -20,9 +18,6 @@ const BoardDetailPage: React.FC = () => {
   const [newMemberRole, setNewMemberRole] = useState('member');
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [editTitle, setEditTitle] = useState('');
-  const [activityLogs, setActivityLogs] = useState<ActivityLog[]>([]);
-  const [activityLoading, setActivityLoading] = useState(false);
-  const [showActivityPanel, setShowActivityPanel] = useState(true);
 
   const loadBoard = async () => {
     if (!id) return;
@@ -37,22 +32,8 @@ const BoardDetailPage: React.FC = () => {
     }
   };
 
-  const loadActivity = async () => {
-    if (!id) return;
-    setActivityLoading(true);
-    try {
-      const logs = await getBoardActivity(parseInt(id));
-      setActivityLogs(logs);
-    } catch (err: any) {
-      console.error('Failed to load activity:', err);
-    } finally {
-      setActivityLoading(false);
-    }
-  };
-
   useEffect(() => {
     loadBoard();
-    loadActivity();
     return () => {
       dispatch(setCurrentBoard(null));
     };
@@ -65,7 +46,6 @@ const BoardDetailPage: React.FC = () => {
       setNewMemberEmail('');
       setShowMemberModal(false);
       loadBoard();
-      loadActivity();
     } catch (err: any) {
       setError(err.response?.data?.detail || 'Failed to add member');
     }
@@ -77,7 +57,6 @@ const BoardDetailPage: React.FC = () => {
     try {
       await removeMember(currentBoard.id, userId);
       loadBoard();
-      loadActivity();
     } catch (err: any) {
       setError(err.response?.data?.detail || 'Failed to remove member');
     }
@@ -91,7 +70,6 @@ const BoardDetailPage: React.FC = () => {
     try {
       await updateBoard(currentBoard.id, editTitle);
       loadBoard();
-      loadActivity();
       setIsEditingTitle(false);
     } catch (err: any) {
       setError(err.response?.data?.detail || 'Failed to update board');
@@ -160,12 +138,6 @@ const BoardDetailPage: React.FC = () => {
             )}
           </div>
           <div className="flex items-center gap-4">
-            <button
-              onClick={() => setShowActivityPanel((prev) => !prev)}
-              className="px-3 py-2 border rounded text-gray-600 hover:text-gray-800 hover:border-gray-400"
-            >
-              {showActivityPanel ? 'Hide Activity' : 'Show Activity'}
-            </button>
             {isAdmin && (
               <button
                 onClick={() => setShowMemberModal(true)}
@@ -221,22 +193,7 @@ const BoardDetailPage: React.FC = () => {
       </div>
 
       <main className="flex-1 overflow-x-auto py-6">
-        <div className="container mx-auto px-4 flex gap-6">
-          <div className="flex-1 min-w-0">
-            <KanbanBoard
-              board={currentBoard}
-              onBoardUpdate={loadBoard}
-              onActivityRefresh={loadActivity}
-            />
-          </div>
-          {showActivityPanel && (
-            <aside className="w-72 flex-shrink-0">
-              <div className="bg-white rounded-lg shadow-sm border h-[70vh] flex flex-col">
-                <ActivityPanel activities={activityLogs} loading={activityLoading} />
-              </div>
-            </aside>
-          )}
-        </div>
+        <KanbanBoard board={currentBoard} onBoardUpdate={loadBoard} />
       </main>
 
       {showMemberModal && (

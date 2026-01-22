@@ -52,20 +52,4 @@ class Migration(migrations.Migration):
                 'unique_together': {('board', 'user')},
             },
         ),
-        migrations.CreateModel(
-            name='ActivityLog',
-            fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('action', models.CharField(max_length=50)),
-                ('task_id', models.IntegerField(blank=True, null=True)),
-                ('details', models.TextField(blank=True, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('board', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='activity_logs', to='boards.board')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='activity_logs', to='users.user')),
-            ],
-            options={
-                'db_table': 'activity_logs',
-                'ordering': ['-created_at'],
-            },
-        ),
     ]

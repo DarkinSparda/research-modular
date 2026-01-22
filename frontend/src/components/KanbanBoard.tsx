@@ -8,10 +8,9 @@ import { createList, moveTask } from '../api';
 interface KanbanBoardProps {
   board: BoardDetail;
   onBoardUpdate: () => void;
-  onActivityRefresh?: () => void;
 }
 
-const KanbanBoard: React.FC<KanbanBoardProps> = ({ board, onBoardUpdate, onActivityRefresh }) => {
+const KanbanBoard: React.FC<KanbanBoardProps> = ({ board, onBoardUpdate }) => {
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
   const [isAddingList, setIsAddingList] = useState(false);
   const [newListTitle, setNewListTitle] = useState('');
@@ -35,7 +34,6 @@ const KanbanBoard: React.FC<KanbanBoardProps> = ({ board, onBoardUpdate, onActiv
     try {
       await moveTask(taskId, destListId, newPosition);
       onBoardUpdate();
-      onActivityRefresh?.();
     } catch (err) {
       console.error('Failed to move task:', err);
     }
@@ -58,12 +56,10 @@ const KanbanBoard: React.FC<KanbanBoardProps> = ({ board, onBoardUpdate, onActiv
 
   const handleTaskUpdate = (updatedTask: Task) => {
     onBoardUpdate();
-    onActivityRefresh?.();
   };
 
   const handleTaskDelete = (taskId: number) => {
     onBoardUpdate();
-    onActivityRefresh?.();
   };
 
   return (
@@ -76,7 +72,6 @@ const KanbanBoard: React.FC<KanbanBoardProps> = ({ board, onBoardUpdate, onActiv
             members={board.members}
             onTaskClick={setSelectedTask}
             onListUpdate={onBoardUpdate}
-            onActivityRefresh={onActivityRefresh}
           />
         ))}
 

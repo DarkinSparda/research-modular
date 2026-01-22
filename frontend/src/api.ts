@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { AuthResponse, User, Board, BoardDetail, List, Task, Member, ActivityLog } from './types';
+import { AuthResponse, User, Board, BoardDetail, List, Task, Member } from './types';
 
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000/api';
 
@@ -119,10 +119,5 @@ export const deleteTask = async (taskId: number): Promise<void> => {
 
 export const moveTask = async (taskId: number, listId: number, position: number): Promise<Task> => {
   const response = await api.put(`/tasks/${taskId}/move`, { list_id: listId, position });
-  return response.data;
-};
-
-export const getBoardActivity = async (boardId: number): Promise<ActivityLog[]> => {
-  const response = await api.get(`/boards/${boardId}/activity`);
   return response.data;
 };

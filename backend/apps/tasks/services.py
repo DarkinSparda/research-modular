@@ -4,7 +4,6 @@ from datetime import datetime
 from .models import Task
 from .schemas import TaskIn, TaskUpdateIn, TaskMoveIn
 from apps.boards.models import List
-from apps.boards.services import ActivityService
 from apps.boards.permissions import check_board_member
 
 
@@ -27,13 +26,6 @@ class TaskService:
             description=data.description,
             list_id=list_id,
             position=new_position
-        )
-        ActivityService.log_task_activity(
-            board_id=lst.board_id,
-            user=user,
-            action='task_created',
-            task_id=task.id,
-            details=task.title
         )
         return task
 
@@ -74,13 +66,6 @@ class TaskService:
                     raise HttpError(400, "Invalid date format. Use YYYY-MM-DD")
 
         task.save()
-        ActivityService.log_task_activity(
-            board_id=task.list.board_id,
-            user=user,
-            action='task_updated',
-            task_id=task.id,
-            details=task.title
-        )
         return task
 
     @staticmethod
@@ -92,13 +77,6 @@ class TaskService:
             raise HttpError(404, "Task not found")
 
         check_board_member(user, task.list.board_id)
-        ActivityService.log_task_activity(
-            board_id=task.list.board_id,
-            user=user,
-            action='task_deleted',
-            task_id=task.id,
-            details=task.title
-        )
         task.delete()
 
     @staticmethod
@@ -149,12 +127,5 @@ class TaskService:
         task.list_id = data.list_id
         task.position = new_position
         task.save()
-        ActivityService.log_task_activity(
-            board_id=new_list.board_id,
-            user=user,
-            action='task_moved',
-            task_id=task.id,
-            details=task.title
-        )
 
         return task

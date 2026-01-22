@@ -9,7 +9,6 @@ interface ListColumnProps {
   members: Member[];
   onTaskClick: (task: Task) => void;
   onListUpdate: () => void;
-  onActivityRefresh?: () => void;
 }
 
 const ListColumn: React.FC<ListColumnProps> = ({
@@ -17,7 +16,6 @@ const ListColumn: React.FC<ListColumnProps> = ({
   members,
   onTaskClick,
   onListUpdate,
-  onActivityRefresh,
 }) => {
   const [newTaskTitle, setNewTaskTitle] = useState('');
   const [isAddingTask, setIsAddingTask] = useState(false);
@@ -33,7 +31,6 @@ const ListColumn: React.FC<ListColumnProps> = ({
       setNewTaskTitle('');
       setIsAddingTask(false);
       onListUpdate();
-      onActivityRefresh?.();
     } catch (err) {
       console.error('Failed to create task:', err);
     } finally {

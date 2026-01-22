@@ -17,6 +17,7 @@ def format_task(task) -> dict:
         "list_id": task.list_id,
         "assignee_id": task.assignee_id,
         "due_date": str(task.due_date) if task.due_date else None,
+        "priority": task.priority,
         "created_at": task.created_at
     }
 

@@ -35,6 +35,7 @@ export interface Task {
   list_id?: number;
   assignee_id: number | null;
   due_date: string | null;
+  priority: 'low' | 'medium' | 'high';
 }
 
 export interface List {

@@ -1,11 +1,12 @@
 from ninja import Schema
 from datetime import datetime, date
-from typing import Optional
+from typing import Optional, Literal
 
 
 class TaskIn(Schema):
     title: str
     description: Optional[str] = None
+    priority: Optional[Literal['low', 'medium', 'high']] = None
 
 
 class TaskUpdateIn(Schema):
@@ -13,6 +14,7 @@ class TaskUpdateIn(Schema):
     description: Optional[str] = None
     assignee_id: Optional[int] = None
     due_date: Optional[str] = None
+    priority: Optional[Literal['low', 'medium', 'high']] = None
 
 
 class TaskMoveIn(Schema):
@@ -28,4 +30,5 @@ class TaskOut(Schema):
     list_id: int
     assignee_id: Optional[int] = None
     due_date: Optional[str] = None
+    priority: str
     created_at: datetime

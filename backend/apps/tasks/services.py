@@ -25,7 +25,8 @@ class TaskService:
             title=data.title,
             description=data.description,
             list_id=list_id,
-            position=new_position
+            position=new_position,
+            priority=data.priority or Task.PRIORITY_MEDIUM
         )
         return task
 
@@ -64,6 +65,8 @@ class TaskService:
                     task.due_date = datetime.strptime(data.due_date, '%Y-%m-%d').date()
                 except ValueError:
                     raise HttpError(400, "Invalid date format. Use YYYY-MM-DD")
+        if data.priority is not None:
+            task.priority = data.priority
 
         task.save()
         return task

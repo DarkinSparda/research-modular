@@ -1,0 +1,53 @@
+import React from 'react';
+import { Draggable } from '@hello-pangea/dnd';
+import { Task, Member } from '../types';
+
+interface TaskCardProps {
+  task: Task;
+  index: number;
+  members: Member[];
+  onClick: () => void;
+}
+
+const TaskCard: React.FC<TaskCardProps> = ({ task, index, members, onClick }) => {
+  const assignee = task.assignee_id
+    ? members.find((m) => m.user.id === task.assignee_id)?.user
+    : null;
+
+  return (
+    <Draggable draggableId={`task-${task.id}`} index={index}>
+      {(provided, snapshot) => (
+        <div
+          ref={provided.innerRef}
+          {...provided.draggableProps}
+          {...provided.dragHandleProps}
+          onClick={onClick}
+          className={`p-3 mb-2 bg-white rounded shadow cursor-pointer hover:bg-gray-50 ${
+            snapshot.isDragging ? 'shadow-lg ring-2 ring-blue-500' : ''
+          }`}
+        >
+          <h4 className="font-medium text-gray-800 mb-1">{task.title}</h4>
+          {task.description && (
+            <p className="text-gray-600 text-sm mb-2 line-clamp-2">
+              {task.description}
+            </p>
+          )}
+          <div className="flex justify-between items-center text-xs text-gray-500">
+            {assignee && (
+              <span className="bg-blue-100 text-blue-700 px-2 py-1 rounded">
+                {assignee.name}
+              </span>
+            )}
+            {task.due_date && (
+              <span className="bg-yellow-100 text-yellow-700 px-2 py-1 rounded">
+                {task.due_date}
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+    </Draggable>
+  );
+};
+
+export default TaskCard;

@@ -1,0 +1,4 @@
+django>=4.2,<5.0
+django-ninja>=1.0.0
+python-jose[cryptography]>=3.3.0
+django-cors-headers>=4.3.0
